@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>German Tongue Twister - Deutsch lernen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcf7f);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .level-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .level-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .level-btn.easy {
+            background: #6bcf7f;
+            color: white;
+        }
+
+        .level-btn.medium {
+            background: #ffd93d;
+            color: #333;
+        }
+
+        .level-btn.hard {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .level-btn.active {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-area {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .sentence-display {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            font-size: 1.4rem;
+            line-height: 1.6;
+            text-align: center;
+            border: 2px solid #e9ecef;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .word {
+            margin: 0 3px;
+            padding: 2px 4px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .word.correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .word.incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .listen-btn {
+            background: #007bff;
+            color: white;
+        }
+
+        .record-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .record-btn.recording {
+            background: #28a745;
+            animation: pulse 1s infinite;
+        }
+
+        .stop-btn {
+            background: #6c757d;
+            color: white;
+        }
+
+        .next-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stat-item {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .accuracy {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .accuracy.excellent {
+            color: #28a745;
+        }
+
+        .accuracy.good {
+            color: #ffc107;
+        }
+
+        .accuracy.needs-improvement {
+            color: #dc3545;
+        }
+
+        .feedback {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 15px 0;
+            min-height: 30px;
+        }
+
+        .phonetic {
+            background: #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            display: none;
+        }
+
+        .phonetic.show {
+            display: block;
+        }
+
+        .toggle-phonetic {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
+
+        .progress {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 20px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            transition: width 0.3s ease;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .sentence-display {
+                font-size: 1.2rem;
+                padding: 20px;
+            }
+
+            .controls {
+                gap: 10px;
+            }
+
+            .control-btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+                min-width: 100px;
+            }
+
+            .stats {
+                justify-content: center;
+            }
+
+            .stat-item {
+                min-width: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .level-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .control-btn {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>German Tongue Twister - Deutsch lernen 📚</h1>
+            <p>Verbessern Sie Ihre deutsche Aussprache mit Zungenbrechern!</p>
+        </div>
+
+        <div class="level-selector">
+            <button class="level-btn easy active" data-level="easy">Leicht (Easy)</button>
+            <button class="level-btn medium" data-level="medium">Mittel (Medium)</button>
+            <button class="level-btn hard" data-level="hard">Schwer (Hard)</button>
+        </div>
+
+        <div class="game-area">
+            <div class="stats">
+                <div class="stat-item">
+                    <div>Level: <span id="current-level">Leicht</span></div>
+                </div>
+                <div class="stat-item">
+                    <div>Satz: <span id="sentence-counter">1/10</span></div>
+                </div>
+                <div class="stat-item">
+                    <div>Beste: <span id="high-score">0%</span></div>
+                </div>
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar" id="progress-bar" style="width: 10%"></div>
+            </div>
+
+            <div class="sentence-display" id="sentence-display">
+                Deutsch ist schön
+            </div>
+
+            <div class="phonetic" id="phonetic-display">[dɔɪ̯t͡ʃ ɪst ʃøːn]</div>
+
+            <button class="toggle-phonetic" id="toggle-phonetic">Phonetik anzeigen</button>
+
+            <div class="controls">
+                <button class="control-btn listen-btn" id="listen-btn">🔊 Hören</button>
+                <button class="control-btn record-btn" id="record-btn">🎤 Aufnehmen</button>
+                <button class="control-btn stop-btn" id="stop-btn">⏹ Stopp</button>
+                <button class="control-btn next-btn" id="next-btn">➡ Nächster Satz</button>
+            </div>
+
+            <div class="accuracy" id="accuracy-display">Genauigkeit: 0%</div>
+            <div class="feedback" id="feedback"></div>
+
+            <div class="error-message" id="error-message"></div>
+        </div>
+    </div>
+
+    <script>
+        const gameData = {
+            theme: "Deutsch lernen",
+            icon: "📚",
+            color: "linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcf7f)",
+            sentences: {
+                easy: [
+                    "Deutsch ist schön",
+                    "Ich lerne gern",
+                    "Bücher bringen Bildung",
+                    "Sprechen Sie Deutsch?",
+                    "Wir lernen Wörter",
+                    "Deutsche Sprache, schwere Sprache",
+                    "Übung macht den Meister",
+                    "Lernen leicht gemacht",
+                    "Alphabet auf Deutsch",
+                    "Grammatik ist wichtig"
+                ],
+                medium: [
+                    "Deutsche Deutschstunden dauern dreißig Minuten täglich",
+                    "Studenten studieren systematisch schwierige Satzstrukturen",
+                    "Wörterbücher werden wichtige Werkzeuge beim Wörterlernen",
+                    "Grammatikübungen geben gute Grundlagen für Gespräche",
+                    "Vokabeln verstehen hilft beim Verstehen deutscher Texte",
+                    "Aussprachetraining verbessert die deutsche Kommunikation deutlich",
+                    "Sprachkurse schaffen solide Sprachkenntnisse für Schüler",
+                    "Deutschlehrer diktieren deutsche Dialoge den Deutschlernenden",
+                    "Leseverständnis lernt man durch langes Lesen deutscher Literatur",
+                    "Hörverständnis hilft beim Verstehen deutscher Hörtexte heute"
+                ],
+                hard: [
+                    "Deutsche Deutschlehrerdienste dienen deutschen Deutschlernenden durch didaktische deutsche Deutschübungen dauerhaft",
+                    "Sprachwissenschaftsstudentinnen studieren systematisch schwierigste Syntax- und Semantikstrukturen stundenlang täglich",
+                    "Kommunikative Kompetenzen konstruieren kompetente Kurskoordinatoren durch kontinuierliche kreative Konversationsübungen",
+                    "Internationale Intensivkurse initiieren innovative Immersionsmethoden für intelligente Immigranten in Bildungseinrichtungen",
+                    "Examensvorbereitungskurse ermöglichen ehrgeizigen Erwachsenenbildungsteilnehmern effektive Erfolgsstrategien durch systematische Übungen",
+                    "Phonetische Phonologie-Professoren präsentieren präzise Pronunciations-Prinzipien für perfekte Aussprache-Performance",
+                    "Methodische Motivationsstrategien maximieren multikultureller Muttersprachler Memorisierungskapazitäten merklich messbar",
+                    "Zertifizierungsprüfungen zeigen zufriedenstellende Zusammenhänge zwischen systematischem Sprachtraining und Studienerfolgen",
+                    "Fortgeschrittene Fortbildungsmaßnahmen fördern fachspezifische Formulierungsfertigkeiten für Fremdsprachenfachkräfte",
+                    "Linguistische Literaturwissenschaftler lesen leidenschaftlich lange lateinische Leselektionen in luxuriösen Bibliotheken"
+                ]
+            },
+            phonetic: {
+                easy: [
+                    "[dɔɪ̯t͡ʃ ɪst ʃøːn]",
+                    "[ɪç ˈlɛʁnə ɡɛʁn]",
+                    "[ˈbyːçɐ ˈbrɪŋən ˈbɪldʊŋ]",
+                    "[ˈʃprɛçn̩ ziː dɔɪ̯t͡ʃ]",
+                    "[viːɐ̯ ˈlɛʁnən ˈvœʁtɐ]",
+                    "[ˈdɔɪ̯t͡ʃə ˈʃpraːxə ˈʃveːʁə ˈʃpraːxə]",
+                    "[ˈyːbʊŋ maxt deːn ˈmaɪ̯stɐ]",
+                    "[ˈlɛʁnən laɪ̯çt ɡəˈmaxt]",
+                    "[ˈalfabeːt aʊ̯f dɔɪ̯t͡ʃ]",
+                    "[ɡraˈmatɪk ɪst ˈvɪçtɪç]"
+                ],
+                medium: [
+                    "[ˈdɔɪ̯t͡ʃə ˈdɔɪ̯t͡ʃʃtʊndn̩ ˈdaʊ̯ɐn ˈdraɪ̯sɪç miˈnuːtn̩ ˈtɛːklɪç]",
+                    "[ʃtuˈdɛntn̩ ʃtuˈdiːʁən zysˈteːmatɪʃ ˈʃviːʁɪɡə ˈzat͡sʃtʁʊktuːʁən]",
+                    "[ˈvœʁtɐbyːçɐ ˈveːɐ̯dn̩ ˈvɪçtɪɡə ˈvɛʁkt͡sɔɪ̯ɡə baɪ̯m ˈvœʁtɐlɛʁnən]",
+                    "[ɡraˈmatɪkyːbʊŋən ˈɡeːbn̩ ˈɡuːtə ˈɡʁʊntlaːɡn̩ fyːɐ̯ ɡəˈʃprɛːçə]",
+                    "[voˈkaːbl̩n fɛɐ̯ˈʃteːən hɪlft baɪ̯m fɛɐ̯ˈʃteːən ˈdɔɪ̯t͡ʃɐ ˈtɛkstə]",
+                    "[ˈaʊ̯sʃpraːxətrɛːnɪŋ fɛɐ̯ˈbɛsɐt diː ˈdɔɪ̯t͡ʃə komʊnikaˈt͡sioːn ˈdɔɪ̯tlɪç]",
+                    "[ˈʃpraːxkʊʁsə ˈʃafn̩ zoˈliːdə ˈʃpraːxkɛntnɪsə fyːɐ̯ ˈʃyːlɐ]",
+                    "[ˈdɔɪ̯t͡ʃleːʁɐ dɪkˈtiːʁən ˈdɔɪ̯t͡ʃə diaˈloːɡə deːn ˈdɔɪ̯t͡ʃlɛʁnəndn̩]",
+                    "[ˈleːzəfɛɐ̯ʃtɛntnɪs lɛʁnt man dʊʁç ˈlaŋəs ˈleːzn̩ ˈdɔɪ̯t͡ʃɐ lɪtəraˈtuːɐ̯]",
+                    "[ˈhøːɐ̯fɛɐ̯ʃtɛntnɪs hɪlft baɪ̯m fɛɐ̯ˈʃteːən ˈdɔɪ̯t͡ʃɐ ˈhøːɐ̯tɛkstə ˈhɔɪ̯tə]"
+                ],
+                hard: [
+                    "[ˈdɔɪ̯t͡ʃə ˈdɔɪ̯t͡ʃleːʁɐdiːnstə ˈdiːnən ˈdɔɪ̯t͡ʃn̩ ˈdɔɪ̯t͡ʃlɛʁnəndn̩ dʊʁç diˈdaktɪʃə ˈdɔɪ̯t͡ʃə ˈdɔɪ̯t͡ʃyːbʊŋən ˈdaʊ̯ɐhaft]",
+                    "[ˈʃpraːxvɪsn̩ʃaftsʃtuˈdɛntɪnən ʃtuˈdiːʁən zysˈteːmatɪʃ ˈʃviːʁɪçstə ˈzyntaksʊnt zeˈmantɪkʃtʁʊkˈtuːʁən ˈʃtʊndn̩laŋ ˈtɛːklɪç]",
+                    "[komʊnikaˈtiːvə kompəˈtɛnt͡sn̩ kɔnstʁuˈiːʁən kompəˈtɛntə ˈkʊʁskoɔʁdinaːtoːʁən dʊʁç kɔntɪnuˈiːɐ̯lɪçə kʁeaˈtiːvə kɔnvɛʁzaˈt͡sioːnsyːbʊŋən]",
+                    "[ɪntɛʁnat͡sioˈnaːlə ɪntɛnˈziːfkʊʁsə ɪnit͡siˈiːʁən ɪnovaˈtiːvə ɪmɛʁˈzioːnsmeˈtoːdn̩ fyːɐ̯ ɪntɛlɪˈɡɛntə ɪmiˈɡʁantn̩ ɪn ˈbɪldʊŋsaɪ̯nʁɪçtʊŋən]",
+                    "[ɛkˈsaːmənsfoːɐ̯bəʁaɪ̯tʊŋskʊʁsə ɛɐ̯ˈmøːklɪçən ˈeːɐ̯ɡaɪ̯t͡siːɡən ɛɐ̯ˈvaksənənbɪldʊŋstaɪ̯lneːmɐn ɛfɛkˈtiːvə ɛɐ̯ˈfɔlksʃtʁateˈɡiːən dʊʁç zysˈteːmatɪʃə ˈyːbʊŋən]",
+                    "[foˈneːtɪʃə fonoloˈɡiː pʁofɛˈsoːʁən pʁɛzɛnˈtiːʁən pʁɛˈt͡siːzə pʁonʊnt͡siaˈt͡sioːns pʁɪnˈt͡siːpiən fyːɐ̯ pɛʁˈfɛktə ˈaʊ̯sʃpraːxə pɛʁfɔʁˈmansə]",
+                    "[meˈtoːdɪʃə motivaˈt͡sioːnsʃtʁateˈɡiːən maksiˈmiːʁən mʊltikʊltuˈʁɛlɐ ˈmʊtɐʃpraːxlɐ memoriˈziːʁʊŋskapaˈt͡siːtɛːtn̩ ˈmɛʁklɪç ˈmɛsbaːɐ̯]",
+                    "[t͡sɛʁtifiˈt͡siːʁʊŋspʁyːfʊŋən ˈt͡saɪ̯ɡn̩ ˈt͡sufʁiːdn̩ʃtɛlndə ˈt͡suzamənhɛŋə ˈt͡svɪʃn̩ zysˈteːmatɪʃəm ˈʃpraːxtʁeːnɪŋ ʊnt ʃtuˈdiːənɛɐ̯fɔlɡn̩]",
+                    "[ˈfɔʁtɡəʃʁɪtnə ˈfɔʁtbɪldʊŋsmaːsnaːmən ˈfœʁdɐn ˈfaxʃpət͡sifɪʃə fɔʁmuˈliːʁʊŋsfɛʁtɪçkaɪ̯tn̩ fyːɐ̯ ˈfrɛmtʃpraːxn̩faxkʁɛftə]",
+                    "[lɪŋˈɡʊɪstɪʃə lɪtəʁaˈtuːɐ̯vɪsn̩ʃaftlɐ ˈleːzn̩ ˈlaɪ̯dn̩ʃaftlɪç ˈlaŋə laˈtaɪ̯nɪʃə ˈleːzəlɛkt͡sioːnən ɪn lʊksuʁˈjøːzn̩ biblioˈteːkn̩]"
+                ]
+            }
+        };
+
+        class GermanPronunciationGame {
+            constructor() {
+                this.currentLevel = 'easy';
+                this.currentSentenceIndex = 0;
+                this.isRecording = false;
+                this.recognition = null;
+                this.synthesis = window.speechSynthesis;
+                this.currentAccuracy = 0;
+                this.highScores = this.loadHighScores();
+                this.showPhonetic = false;
+                this.recordingTimeout = null;
+                this.voicesLoaded = false;
+
+                this.initializeElements();
+                this.initializeSpeechRecognition();
+                this.bindEvents();
+                this.updateDisplay();
+                
+                // Đợi voices load xong
+                this.waitForVoices();
+            }
+
+            waitForVoices() {
+                // Kiểm tra voices đã load chưa
+                const checkVoices = () => {
+                    const voices = this.synthesis.getVoices();
+                    if (voices.length > 0) {
+                        this.voicesLoaded = true;
+                        this.testVoices(); // Log available German voices
+                        console.log('Voices loaded successfully');
+                    } else {
+                        // Thử lại sau 100ms
+                        setTimeout(checkVoices, 100);
+                    }
+                };
+
+                // Bắt đầu kiểm tra
+                checkVoices();
+
+                // Backup: event listener cho khi voices thay đổi
+                this.synthesis.onvoiceschanged = () => {
+                    this.voicesLoaded = true;
+                    this.testVoices();
+                    console.log('Voices changed and reloaded');
+                };
+            }
+
+            initializeElements() {
+                this.elements = {
+                    levelButtons: document.querySelectorAll('.level-btn'),
+                    sentenceDisplay: document.getElementById('sentence-display'),
+                    phoneticDisplay: document.getElementById('phonetic-display'),
+                    togglePhonetic: document.getElementById('toggle-phonetic'),
+                    listenBtn: document.getElementById('listen-btn'),
+                    recordBtn: document.getElementById('record-btn'),
+                    stopBtn: document.getElementById('stop-btn'),
+                    nextBtn: document.getElementById('next-btn'),
+                    accuracyDisplay: document.getElementById('accuracy-display'),
+                    feedback: document.getElementById('feedback'),
+                    currentLevelSpan: document.getElementById('current-level'),
+                    sentenceCounter: document.getElementById('sentence-counter'),
+                    highScore: document.getElementById('high-score'),
+                    progressBar: document.getElementById('progress-bar'),
+                    errorMessage: document.getElementById('error-message')
+                };
+            }
+
+            initializeSpeechRecognition() {
+                if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                    this.showError('Spracherkennung wird von Ihrem Browser nicht unterstützt. Bitte verwenden Sie Chrome, Edge oder Safari.');
+                    this.disableRecordingFeatures();
+                    return;
+                }
+
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                this.recognition = new SpeechRecognition();
+                this.recognition.lang = 'de-DE';
+                this.recognition.continuous = false;
+                this.recognition.interimResults = false;
+                this.recognition.maxAlternatives = 1;
+
+                this.recognition.onstart = () => {
+                    console.log('Speech recognition started');
+                    this.elements.feedback.textContent = 'Ich höre zu... Sprechen Sie jetzt!';
+                };
+
+                this.recognition.onresult = (event) => {
+                    const spokenText = event.results[0][0].transcript;
+                    console.log('Speech result:', spokenText);
+                    this.handleSpeechResult(spokenText);
+                };
+
+                this.recognition.onerror = (event) => {
+                    console.error('Speech recognition error:', event.error);
+                    let errorMessage = 'Spracherkennungsfehler: ';
+                    
+                    switch(event.error) {
+                        case 'not-allowed':
+                            errorMessage += 'Mikrofonzugriff verweigert. Bitte erlauben Sie den Mikrofonzugriff.';
+                            break;
+                        case 'no-speech':
+                            errorMessage += 'Keine Sprache erkannt. Versuchen Sie es erneut.';
+                            break;
+                        case 'audio-capture':
+                            errorMessage += 'Mikrofon nicht verfügbar. Überprüfen Sie Ihr Mikrofon.';
+                            break;
+                        case 'network':
+                            errorMessage += 'Netzwerkfehler. Überprüfen Sie Ihre Internetverbindung.';
+                            break;
+                        case 'aborted':
+                            errorMessage += 'Aufnahme abgebrochen.';
+                            break;
+                        default:
+                            errorMessage += event.error;
+                    }
+                    
+                    this.showError(errorMessage);
+                    this.stopRecording();
+                };
+
+                this.recognition.onend = () => {
+                    console.log('Speech recognition ended');
+                    this.stopRecording();
+                };
+
+                this.checkMicrophonePermissions();
+            }
+
+            async checkMicrophonePermissions() {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    stream.getTracks().forEach(track => track.stop());
+                    console.log('Microphone access granted');
+                } catch (error) {
+                    console.error('Microphone access error:', error);
+                    this.showError('Mikrofonzugriff erforderlich. Bitte erlauben Sie den Zugriff auf Ihr Mikrofon.');
+                }
+            }
+
+            disableRecordingFeatures() {
+                this.elements.recordBtn.disabled = true;
+                this.elements.recordBtn.textContent = '🎤 Nicht verfügbar';
+                this.elements.recordBtn.style.opacity = '0.5';
+                this.elements.recordBtn.style.cursor = 'not-allowed';
+            }
+
+            bindEvents() {
+                this.elements.levelButtons.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.setLevel(btn.dataset.level);
+                    });
+                });
+
+                this.elements.listenBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // Đợi voices load xong trước khi phát
+                    if (this.voicesLoaded) {
+                        this.speakCurrentSentence();
+                    } else {
+                        this.elements.feedback.textContent = 'Voices werden geladen...';
+                        setTimeout(() => {
+                            this.speakCurrentSentence();
+                        }, 500);
+                    }
+                });
+                this.elements.recordBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.toggleRecording();
+                });
+                this.elements.stopBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.stopRecording();
+                });
+                this.elements.nextBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.nextSentence();
+                });
+                this.elements.togglePhonetic.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.togglePhoneticDisplay();
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === ' ') {
+                        e.preventDefault();
+                        if (this.voicesLoaded) {
+                            this.speakCurrentSentence();
+                        }
+                    } else if (e.key === 'r' || e.key === 'R') {
+                        this.toggleRecording();
+                    } else if (e.key === 'n' || e.key === 'N') {
+                        this.nextSentence();
+                    } else if (e.key === 'v' || e.key === 'V') {
+                        // Debug: hiển thị danh sách voices
+                        this.testVoices();
+                    }
+                });
+            }
+
+            setLevel(level) {
+                this.currentLevel = level;
+                this.currentSentenceIndex = 0;
+                this.currentAccuracy = 0;
+
+                this.elements.levelButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.level === level) {
+                        btn.classList.add('active');
+                    }
+                });
+
+                this.updateDisplay();
+            }
+
+            updateDisplay() {
+                const sentences = gameData.sentences[this.currentLevel];
+                const phonetics = gameData.phonetic[this.currentLevel];
+                const currentSentence = sentences[this.currentSentenceIndex];
+                const currentPhonetic = phonetics[this.currentSentenceIndex];
+
+                this.elements.sentenceDisplay.innerHTML = currentSentence;
+                this.elements.phoneticDisplay.textContent = currentPhonetic;
+
+                const levelNames = { easy: 'Leicht', medium: 'Mittel', hard: 'Schwer' };
+                this.elements.currentLevelSpan.textContent = levelNames[this.currentLevel];
+                this.elements.sentenceCounter.textContent = `${this.currentSentenceIndex + 1}/${sentences.length}`;
+                this.elements.highScore.textContent = `${this.highScores[this.currentLevel]}%`;
+
+                const progress = ((this.currentSentenceIndex + 1) / sentences.length) * 100;
+                this.elements.progressBar.style.width = `${progress}%`;
+
+                this.elements.accuracyDisplay.textContent = 'Genauigkeit: 0%';
+                this.elements.accuracyDisplay.className = 'accuracy';
+                this.elements.feedback.textContent = '';
+
+                this.clearHighlighting();
+            }
+
+            speakCurrentSentence() {
+                if (this.synthesis.speaking) {
+                    this.synthesis.cancel();
+                }
+
+                const sentences = gameData.sentences[this.currentLevel];
+                const currentSentence = sentences[this.currentSentenceIndex];
+
+                const utterance = new SpeechSynthesisUtterance(currentSentence);
+                utterance.lang = 'de-DE';
+                
+                // Điều chỉnh tham số để giọng nghe tự nhiên hơn
+                utterance.rate = 0.75; // Chậm hơn một chút để rõ ràng
+                utterance.pitch = 0.9; // Giảm pitch để nghe nam tính và ổn định hơn
+                utterance.volume = 0.9;
+
+                // Tìm giọng Đức tốt nhất
+                const voices = this.synthesis.getVoices();
+                const bestGermanVoice = this.findBestGermanVoice(voices);
+                
+                if (bestGermanVoice) {
+                    utterance.voice = bestGermanVoice;
+                    console.log('Using German voice:', bestGermanVoice.name);
+                } else {
+                    console.log('No German voice found, using default');
+                }
+
+                // Điều chỉnh tốc độ theo cấp độ
+                switch(this.currentLevel) {
+                    case 'easy':
+                        utterance.rate = 0.7; // Chậm nhất cho người mới
+                        break;
+                    case 'medium':
+                        utterance.rate = 0.8; // Vừa phải
+                        break;
+                    case 'hard':
+                        utterance.rate = 0.85; // Nhanh hơn cho advanced
+                        break;
+                }
+
+                this.synthesis.speak(utterance);
+            }
+
+            findBestGermanVoice(voices) {
+                // Ưu tiên các giọng Đức chất lượng cao theo thứ tự
+                const preferredVoices = [
+                    'Google Deutsch', // Google voices thường tốt nhất
+                    'Microsoft Hedda Desktop - German (Germany)',
+                    'Microsoft Stefan Desktop - German (Germany)', 
+                    'Microsoft Katja Desktop - German (Germany)',
+                    'Microsoft Hedda - German (Germany)',
+                    'Microsoft Stefan - German (Germany)',
+                    'Anna', // Windows built-in German voice
+                    'Petra', // Backup German voice
+                    'Marlene' // Amazon Polly voice nếu có
+                ];
+
+                // Tìm theo tên ưa thích
+                for (let preferred of preferredVoices) {
+                    const voice = voices.find(v => v.name.includes(preferred));
+                    if (voice) {
+                        return voice;
+                    }
+                }
+
+                // Nếu không tìm được, tìm giọng nữ Đức (thường rõ ràng hơn)
+                const femaleGermanVoice = voices.find(voice => 
+                    voice.lang.startsWith('de') && 
+                    (voice.name.toLowerCase().includes('female') || 
+                     voice.name.toLowerCase().includes('woman') ||
+                     voice.name.toLowerCase().includes('hedda') ||
+                     voice.name.toLowerCase().includes('katja') ||
+                     voice.name.toLowerCase().includes('petra'))
+                );
+                
+                if (femaleGermanVoice) {
+                    return femaleGermanVoice;
+                }
+
+                // Fallback: bất kỳ giọng Đức nào
+                const anyGermanVoice = voices.find(voice => 
+                    voice.lang.startsWith('de') || voice.lang.includes('DE')
+                );
+
+                return anyGermanVoice;
+            }
+
+            // Thêm function để test giọng nói
+            testVoices() {
+                const voices = this.synthesis.getVoices();
+                console.log('Available German voices:');
+                voices.filter(voice => voice.lang.startsWith('de')).forEach(voice => {
+                    console.log(`${voice.name} (${voice.lang}) - ${voice.localService ? 'Local' : 'Remote'}`);
+                });
+            }
+
+            toggleRecording() {
+                if (this.isRecording) {
+                    this.stopRecording();
+                } else {
+                    if (this.recordingTimeout) {
+                        return;
+                    }
+                    
+                    this.recordingTimeout = setTimeout(() => {
+                        this.recordingTimeout = null;
+                    }, 1000);
+                    
+                    this.startRecording();
+                }
+            }
+
+            startRecording() {
+                if (!this.recognition) {
+                    this.showError('Spracherkennung nicht verfügbar.');
+                    return;
+                }
+
+                if (this.isRecording) {
+                    return;
+                }
+
+                navigator.mediaDevices.getUserMedia({ audio: true })
+                    .then(stream => {
+                        stream.getTracks().forEach(track => track.stop());
+                        
+                        this.isRecording = true;
+                        this.elements.recordBtn.textContent = '🔴 Aufnahme...';
+                        this.elements.recordBtn.classList.add('recording');
+                        this.elements.feedback.textContent = 'Sprechen Sie jetzt...';
+                        this.hideError();
+
+                        try {
+                            this.recognition.start();
+                        } catch (error) {
+                            console.error('Recognition start error:', error);
+                            this.showError('Fehler beim Starten der Aufnahme. Versuchen Sie es erneut.');
+                            this.stopRecording();
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Microphone permission error:', error);
+                        this.showError('Mikrofonzugriff verweigert. Bitte erlauben Sie den Zugriff auf Ihr Mikrofon und laden Sie die Seite neu.');
+                    });
+            }
+
+            stopRecording() {
+                if (this.recognition && this.isRecording) {
+                    try {
+                        this.recognition.stop();
+                    } catch (error) {
+                        console.error('Error stopping recognition:', error);
+                    }
+                }
+
+                this.isRecording = false;
+                this.elements.recordBtn.textContent = '🎤 Aufnehmen';
+                this.elements.recordBtn.classList.remove('recording');
+                
+                if (this.elements.feedback.textContent === 'Sprechen Sie jetzt...' || 
+                    this.elements.feedback.textContent === 'Ich höre zu... Sprechen Sie jetzt!') {
+                    this.elements.feedback.textContent = '';
+                }
+            }
+
+            handleSpeechResult(spokenText) {
+                const sentences = gameData.sentences[this.currentLevel];
+                const originalText = sentences[this.currentSentenceIndex];
+
+                const accuracy = this.compareText(originalText, spokenText);
+                this.currentAccuracy = accuracy;
+
+                this.displayResult(originalText, spokenText, accuracy);
+                this.updateHighScore(accuracy);
+
+                if (accuracy >= 80) {
+                    setTimeout(() => {
+                        this.nextSentence();
+                    }, 2000);
+                }
+            }
+
+            compareText(original, spoken) {
+                const normalizeText = (text) => {
+                    return text.toLowerCase()
+                        .replace(/[.,!?;:]/g, '')
+                        .replace(/\s+/g, ' ')
+                        .trim();
+                };
+
+                const originalWords = normalizeText(original).split(' ');
+                const spokenWords = normalizeText(spoken).split(' ');
+
+                let correctWords = 0;
+                const maxLength = Math.max(originalWords.length, spokenWords.length);
+
+                for (let i = 0; i < maxLength; i++) {
+                    if (originalWords[i] && spokenWords[i] && originalWords[i] === spokenWords[i]) {
+                        correctWords++;
+                    }
+                }
+
+                return Math.round((correctWords / originalWords.length) * 100);
+            }
+
+            displayResult(original, spoken, accuracy) {
+                this.highlightWords(original, spoken);
+
+                this.elements.accuracyDisplay.textContent = `Genauigkeit: ${accuracy}%`;
+                
+                if (accuracy >= 90) {
+                    this.elements.accuracyDisplay.className = 'accuracy excellent';
+                    this.elements.feedback.textContent = 'Sehr gut! Ausgezeichnete Aussprache!';
+                } else if (accuracy >= 70) {
+                    this.elements.accuracyDisplay.className = 'accuracy good';
+                    this.elements.feedback.textContent = 'Gut gemacht! Weiter so!';
+                } else {
+                    this.elements.accuracyDisplay.className = 'accuracy needs-improvement';
+                    this.elements.feedback.textContent = 'Versuchen Sie es nochmal!';
+                }
+            }
+
+            highlightWords(original, spoken) {
+                const normalizeText = (text) => {
+                    return text.toLowerCase()
+                        .replace(/[.,!?;:]/g, '')
+                        .replace(/\s+/g, ' ')
+                        .trim();
+                };
+
+                const originalWords = original.split(' ');
+                const normalizedOriginal = normalizeText(original).split(' ');
+                const normalizedSpoken = normalizeText(spoken).split(' ');
+
+                const highlightedWords = originalWords.map((word, index) => {
+                    const normalizedWord = normalizedOriginal[index];
+                    const spokenWord = normalizedSpoken[index];
+                    
+                    let className = '';
+                    if (spokenWord && normalizedWord === spokenWord) {
+                        className = 'correct';
+                    } else if (spokenWord) {
+                        className = 'incorrect';
+                    }
+
+                    return `<span class="word ${className}">${word}</span>`;
+                });
+
+                this.elements.sentenceDisplay.innerHTML = highlightedWords.join(' ');
+            }
+
+            clearHighlighting() {
+                const sentences = gameData.sentences[this.currentLevel];
+                const currentSentence = sentences[this.currentSentenceIndex];
+                this.elements.sentenceDisplay.innerHTML = currentSentence;
+            }
+
+            nextSentence() {
+                const sentences = gameData.sentences[this.currentLevel];
+                
+                if (this.currentSentenceIndex < sentences.length - 1) {
+                    this.currentSentenceIndex++;
+                } else {
+                    this.currentSentenceIndex = 0;
+                }
+
+                this.updateDisplay();
+            }
+
+            togglePhoneticDisplay() {
+                this.showPhonetic = !this.showPhonetic;
+                
+                if (this.showPhonetic) {
+                    this.elements.phoneticDisplay.classList.add('show');
+                    this.elements.togglePhonetic.textContent = 'Phonetik ausblenden';
+                } else {
+                    this.elements.phoneticDisplay.classList.remove('show');
+                    this.elements.togglePhonetic.textContent = 'Phonetik anzeigen';
+                }
+            }
+
+            updateHighScore(accuracy) {
+                if (accuracy > this.highScores[this.currentLevel]) {
+                    this.highScores[this.currentLevel] = accuracy;
+                    this.saveHighScores();
+                    this.elements.highScore.textContent = `${accuracy}%`;
+                }
+            }
+
+            loadHighScores() {
+                try {
+                    const saved = sessionStorage.getItem('germanGameHighScores');
+                    return saved ? JSON.parse(saved) : { easy: 0, medium: 0, hard: 0 };
+                } catch {
+                    return { easy: 0, medium: 0, hard: 0 };
+                }
+            }
+
+            saveHighScores() {
+                try {
+                    sessionStorage.setItem('germanGameHighScores', JSON.stringify(this.highScores));
+                } catch (error) {
+                    console.log('Could not save high scores:', error);
+                }
+            }
+
+            showError(message) {
+                this.elements.errorMessage.textContent = message;
+                this.elements.errorMessage.style.display = 'block';
+                setTimeout(() => {
+                    this.elements.errorMessage.style.display = 'none';
+                }, 5000);
+            }
+
+            hideError() {
+                this.elements.errorMessage.style.display = 'none';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+                console.warn('HTTPS required for microphone access');
+            }
+            
+            const game = new GermanPronunciationGame();
+            
+            // Debug: thêm vào window để test
+            window.game = game;
+            
+            // Thông báo cho user về việc load voices
+            console.log('Game initialized. Press V to see available German voices.');
+        });
+
+        // Đảm bảo voices được load
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                console.log('Speech synthesis voices updated');
+            };
+        }
+    </script>
+</body>
+</html>
+                
